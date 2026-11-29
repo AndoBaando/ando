@@ -28,6 +28,8 @@ for p in prods:
     for i, v in enumerate(p["variants"]):
         vid = str(v["id"]); seen_plan.add(vid)
         price = D(v["price"]); cap = D(v["compare_at_price"]) if v.get("compare_at_price") not in (None, "") else None
+        if cap is not None and cap == 0:
+            cap = None
         r = plan.get(vid)
         if r and not blocked and price == D(r["ny_pris"]) and cap == D(r["original_pris"]):
             new_p, new_c = r["original_pris"], (r["original_sammenligningspris"] or "")
